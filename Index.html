@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 6 Years Anniversary — For Chaw</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fixed Top Loading Progress Bar -->
+  <div class="top-progress-wrap" aria-hidden="true">
+    <div id="topProgressBar" class="top-progress-bar"></div>
+  </div>
+
+  <!-- Floating Ambient Background Layer -->
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Flower Burst Overlay on PIN Unlock -->
+  <div id="burstLayer" class="burst-layer" aria-hidden="true"></div>
+
+  <!-- Bottom Corner Rose Doodle Clusters -->
+  <div class="corner-rose corner-rose-left" aria-hidden="true">
+    <svg viewBox="0 0 140 140" width="130" height="130">
+      <g stroke="#351325" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 125 C10 95, 35 72, 60 88 C45 108, 35 120, 22 125 Z" fill="#9ae6b4"/>
+        <path d="M72 128 C95 102, 122 108, 118 130 C98 134, 82 132, 72 128 Z" fill="#68d391"/>
+        <circle cx="52" cy="86" r="26" fill="#ff85b3"/>
+        <path d="M36 82 C42 66, 64 66, 68 82 C70 94, 52 102, 42 92 C37 87, 46 76, 56 79" fill="#ff5c97"/>
+        <circle cx="92" cy="96" r="20" fill="#ffb3d1"/>
+        <path d="M82 94 C86 83, 100 83, 103 94 C104 102, 92 107, 86 100" fill="#ff85b3"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="corner-rose corner-rose-right" aria-hidden="true">
+    <svg viewBox="0 0 140 140" width="130" height="130">
+      <g stroke="#351325" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M118 125 C130 95, 105 72, 80 88 C95 108, 105 120, 118 125 Z" fill="#9ae6b4"/>
+        <path d="M68 128 C45 102, 18 108, 22 130 C42 134, 58 132, 68 128 Z" fill="#68d391"/>
+        <circle cx="88" cy="86" r="26" fill="#ff85b3"/>
+        <path d="M104 82 C98 66, 76 66, 72 82 C70 94, 88 102, 98 92 C103 87, 94 76, 84 79" fill="#ff5c97"/>
+        <circle cx="48" cy="96" r="20" fill="#ffb3d1"/>
+        <path d="M58 94 C54 83, 40 83, 37 94 C36 102, 48 107, 54 100" fill="#ff85b3"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 3-Second Interlude Screen -->
+  <section id="interludeScreen" class="interlude-screen" aria-hidden="true">
+    <div class="cartoon-card interlude-card">
+      <div class="washi-tape"></div>
+      <div class="interlude-heart">💖</div>
+      <h2 class="interlude-title">Lets look back on what we've faced so far</h2>
+      <p class="interlude-sub">Preparing our memories for Chaw...</p>
+      <div class="interlude-bar-track">
+        <div id="interludeBarFill" class="interlude-bar-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <main class="app-shell">
+
+    <!-- ENTRY SCREEN: Side-by-Side PIN Lock In (Password: 30122020) -->
+    <section id="screen-pin" class="screen active" data-progress="6">
+      <div class="cartoon-card pin-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">🔒 Secret Anniversary Gate</div>
+        <h1 class="main-heading">For Chaw Only 💕</h1>
+
+        <div class="pin-grid">
+          <!-- Left Column: Cute Bear & Hint -->
+          <div class="pin-left">
+            <div id="bearBox" class="bear-box breathing">
+              <!-- Happy Bear SVG -->
+              <svg id="bearHappySvg" viewBox="0 0 180 180" width="150" height="150" aria-label="Cute happy bear">
+                <g stroke="#351325" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="48" cy="48" r="22" fill="#d99b66"/>
+                  <circle cx="48" cy="48" r="11" fill="#ffb3d1"/>
+                  <circle cx="132" cy="48" r="22" fill="#d99b66"/>
+                  <circle cx="132" cy="48" r="11" fill="#ffb3d1"/>
+                  <ellipse cx="90" cy="100" rx="58" ry="52" fill="#e6ac77"/>
+                  <ellipse cx="90" cy="112" rx="28" ry="22" fill="#fff2e6"/>
+                  <circle cx="68" cy="92" r="5.5" fill="#351325"/>
+                  <circle cx="112" cy="92" r="5.5" fill="#351325"/>
+                  <circle cx="66" cy="90" r="1.8" fill="#ffffff" stroke="none"/>
+                  <circle cx="110" cy="90" r="1.8" fill="#ffffff" stroke="none"/>
+                  <ellipse cx="52" cy="106" rx="9" ry="5.5" fill="#ff85b3" stroke="none" opacity="0.75"/>
+                  <ellipse cx="128" cy="106" rx="9" ry="5.5" fill="#ff85b3" stroke="none" opacity="0.75"/>
+                  <ellipse cx="90" cy="104" rx="8" ry="6" fill="#351325"/>
+                  <path d="M80 116 Q90 126 100 116" fill="none"/>
+                  <path d="M138 42 C138 35, 148 35, 148 42 C148 49, 138 55, 138 55 C138 55, 128 49, 128 42 C128 35, 138 35, 138 42 Z" fill="#ff5c97"/>
+                </g>
+              </svg>
+
+              <!-- Sulking / Pouting Bear SVG (Hidden until wrong PIN) -->
+              <svg id="bearSulkSvg" class="hidden" viewBox="0 0 180 180" width="150" height="150" aria-label="Pouting sulking bear">
+                <g stroke="#351325" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="48" cy="52" r="22" fill="#c98852"/>
+                  <circle cx="48" cy="52" r="11" fill="#f79ec1"/>
+                  <circle cx="132" cy="52" r="22" fill="#c98852"/>
+                  <circle cx="132" cy="52" r="11" fill="#f79ec1"/>
+                  <ellipse cx="90" cy="102" rx="58" ry="52" fill="#d99662"/>
+                  <ellipse cx="90" cy="114" rx="28" ry="22" fill="#f7e4d4"/>
+                  <!-- Angry/sulking eyebrows -->
+                  <path d="M56 82 L76 90" fill="none"/>
+                  <path d="M124 82 L104 90" fill="none"/>
+                  <circle cx="68" cy="96" r="5" fill="#351325"/>
+                  <circle cx="112" cy="96" r="5" fill="#351325"/>
+                  <!-- Puffy sulking cheeks -->
+                  <circle cx="52" cy="110" r="11" fill="#ff70a6" opacity="0.85"/>
+                  <circle cx="128" cy="110" r="11" fill="#ff70a6" opacity="0.85"/>
+                  <ellipse cx="90" cy="106" rx="8" ry="6" fill="#351325"/>
+                  <!-- Pout mouth -->
+                  <path d="M80 122 Q90 114 100 122" fill="none"/>
+                  <!-- Sulk puff cloud -->
+                  <path d="M142 36 Q152 28 158 38 Q166 44 156 52 Q146 56 140 48 Z" fill="#fff0f6"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="hint-bubble">
+              <span class="hint-label">💡 Hint:</span>
+              <p class="hint-text">ကိုယ်တို့နှစ်ယောက်ချစ်သူစဖြစ်တဲ့နေ့</p>
+            </div>
+          </div>
+
+          <!-- Right Column: 8-Digit PIN Boxes & Keypad -->
+          <div class="pin-right">
+            <p id="pinStatusMsg" class="pin-status">Enter our special 8-digit date 💖</p>
+
+            <div id="pinBoxes" class="pin-boxes" aria-label="8-digit PIN display">
+              <div class="pin-digit" data-idx="0"></div>
+              <div class="pin-digit" data-idx="1"></div>
+              <div class="pin-digit" data-idx="2"></div>
+              <div class="pin-digit" data-idx="3"></div>
+              <div class="pin-digit" data-idx="4"></div>
+              <div class="pin-digit" data-idx="5"></div>
+              <div class="pin-digit" data-idx="6"></div>
+              <div class="pin-digit" data-idx="7"></div>
+            </div>
+
+            <div class="keypad" role="group" aria-label="PIN number keypad">
+              <button type="button" class="key-btn" data-key="1">1</button>
+              <button type="button" class="key-btn" data-key="2">2</button>
+              <button type="button" class="key-btn" data-key="3">3</button>
+              <button type="button" class="key-btn" data-key="4">4</button>
+              <button type="button" class="key-btn" data-key="5">5</button>
+              <button type="button" class="key-btn" data-key="6">6</button>
+              <button type="button" class="key-btn" data-key="7">7</button>
+              <button type="button" class="key-btn" data-key="8">8</button>
+              <button type="button" class="key-btn" data-key="9">9</button>
+              <button type="button" class="key-btn key-action" data-action="clear">Clear</button>
+              <button type="button" class="key-btn" data-key="0">0</button>
+              <button type="button" class="key-btn key-action" data-action="back">⌫</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 1: Live Timers, Cute Pet & Growing Yes / Shrinking No -->
+    <section id="page-1" class="screen" data-progress="10">
+      <div class="cartoon-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Since 30.12.2020 ✨</div>
+        <h1 class="cartoon-banner-title">HAPPY 6 YEARS ANNIVERSARY</h1>
+
+        <!-- Relationship Duration Timer -->
+        <div class="timer-section">
+          <p class="timer-label">💞 We have been in love for:</p>
+          <div class="timer-grid">
+            <div class="time-pill"><span id="relYears">0</span><small>Years</small></div>
+            <div class="time-pill"><span id="relMonths">0</span><small>Months</small></div>
+            <div class="time-pill"><span id="relWeeks">0</span><small>Weeks</small></div>
+            <div class="time-pill"><span id="relDays">0</span><small>Days</small></div>
+            <div class="time-pill"><span id="relHours">0</span><small>Hours</small></div>
+            <div class="time-pill"><span id="relMinutes">0</span><small>Mins</small></div>
+            <div class="time-pill"><span id="relSeconds">0</span><small>Secs</small></div>
+          </div>
+        </div>
+
+        <!-- Annual Countdown Timer -->
+        <div class="timer-section annual-box">
+          <p class="timer-label">🎂 Annual Time Countdown (Next Dec 30):</p>
+          <div class="timer-grid timer-grid-compact">
+            <div class="time-pill"><span id="annDays">0</span><small>Days</small></div>
+            <div class="time-pill"><span id="annHours">0</span><small>Hours</small></div>
+            <div class="time-pill"><span id="annMinutes">0</span><small>Mins</small></div>
+            <div class="time-pill"><span id="annSeconds">0</span><small>Secs</small></div>
+          </div>
+        </div>
+
+        <!-- Cute Puppy -> Shy Kitten Sticker -->
+        <div class="pet-stage breathing">
+          <svg id="puppySvg" viewBox="0 0 150 130" width="125" height="110" aria-label="Cute puppy">
+            <g stroke="#351325" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="42" cy="66" rx="14" ry="24" transform="rotate(18 42 66)" fill="#f3d2b3"/>
+              <ellipse cx="108" cy="66" rx="14" ry="24" transform="rotate(-18 108 66)" fill="#f3d2b3"/>
+              <circle cx="75" cy="68" r="36" fill="#ffffff"/>
+              <circle cx="62" cy="64" r="4.5" fill="#351325"/>
+              <circle cx="88" cy="64" r="4.5" fill="#351325"/>
+              <ellipse cx="52" cy="74" rx="7" ry="4" fill="#ff9ec4" stroke="none"/>
+              <ellipse cx="98" cy="74" rx="7" ry="4" fill="#ff9ec4" stroke="none"/>
+              <ellipse cx="75" cy="73" rx="5.5" ry="4" fill="#351325"/>
+              <path d="M68 80 Q75 87 82 80" fill="none"/>
+              <path d="M114 34 C114 28, 122 28, 122 34 C122 40, 114 45, 114 45 C114 45, 106 40, 106 34 C106 28, 114 28, 114 34 Z" fill="#ff5c97"/>
+            </g>
+          </svg>
+
+          <svg id="kittenSvg" class="hidden" viewBox="0 0 150 130" width="125" height="110" aria-label="Shy blushing kitten">
+            <g stroke="#351325" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="44,48 54,22 68,42" fill="#ffffff"/>
+              <polygon points="106,48 96,22 82,42" fill="#ffffff"/>
+              <circle cx="75" cy="68" r="36" fill="#ffffff"/>
+              <path d="M56 64 Q62 59 68 64" fill="none"/>
+              <path d="M82 64 Q88 59 94 64" fill="none"/>
+              <ellipse cx="52" cy="73" rx="9" ry="5" fill="#ff70a6" stroke="none"/>
+              <ellipse cx="98" cy="73" rx="9" ry="5" fill="#ff70a6" stroke="none"/>
+              <polygon points="72,72 78,72 75,76" fill="#ff85b3"/>
+              <path d="M69 81 Q75 77 81 81" fill="none"/>
+              <!-- Shy paws -->
+              <ellipse cx="64" cy="96" rx="10" ry="8" fill="#ffe6f0"/>
+              <ellipse cx="86" cy="96" rx="10" ry="8" fill="#ffe6f0"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="question-text">I have a surprise gift for you Chaw, would you like to enjoy it?</p>
+        <p id="teaseText" class="tease-text" aria-live="polite"></p>
+
+        <div class="choice-row">
+          <button type="button" id="yesBtn" class="btn-cartoon btn-yes">Yes! 💖</button>
+          <button type="button" id="noBtn" class="btn-cartoon btn-no">No 🙈</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Rolled Scroll & Falling Roses -->
+    <section id="page-2" class="screen" data-progress="20">
+      <div id="roseFallLayer" class="rose-fall-layer" aria-hidden="true"></div>
+      <div class="cartoon-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 2 • Secret Scroll</div>
+        <h2 class="section-heading">A Love Scroll For You 📜</h2>
+        <p class="sub-hint">Tap the scroll below to unroll your letter.<br>စာလိပ်လေးကိုနှိပ်ပါ။</p>
+
+        <div id="scrollContainer" class="scroll-container" role="button" tabindex="0" aria-label="Tap to unroll scroll">
+          <div class="scroll-roller scroll-top"></div>
+          <div id="scrollBody" class="scroll-body">
+            <!-- EDIT HERE: Replace xxx lines with your personal message for Chaw -->
+            <div class="letter-box">
+              <p>ချစ်ရပါသော ချောငယ်,</p>
+              <p>💙မှတ်မိသေးလား😉...အေးစက်စပြုနေပြီဖြစ်တဲ့ နိုဝင်ဘာရဲ့၂၁ရက်ည ၁နာရီကျော်လောက်မှာ ကိုယ်တို့ရဲ့ ပထမဆုံး conversationလေးစတင်ခဲ့တာ။🥰</p>
+              <p>💙ငယ့်ဘက်က စာပြန်တဲ့ အဲ့ဒီအချိန်ခနလေးမှာပဲ ငယ်လေးကို ချစ်မြတ်နိုးတဲ့စိတ်ဟာဖြစ်ပေါ်လာခဲ့တာပါပဲ🤭။</p>
+              <p>💙ဒါကြောင့်ပဲ ငယ့်ကို လက်မလွတ်နိုင်ဘူးလို့ဆုံးဖြတ်ပြီး
+၃၀ရက်နေ့ညမှာ ကိုယ် ငယ့်ကိုဖွင့်ပြောခဲ့ပါတယ်။🫶🫶</p>
+              <p>💙ငယ့်ရဲ့ ၁၉နှစ်မြောက်မွေးနေ့မှာ🥳 ကိုယ်တို့နှစ်​ယောက် phစပြောခဲ့ပြီး ငယ့်အပေါ် ကိုယ့်ရဲ့ ခံစားချက်တွေကိုအများကြီးပြောခဲ့မိတဲ့နေ့လေးပေါ့။</p>
+              <p>💙၃၀.၁၂.၂၀၂၀📅📅 ငယ်အဖြေပေးလိုက်တဲ့အချိန် ကိုယ်ဘဝမှာ ပထမဆူံးအကြိမ်အဖြစ် ကိုယ့်ရဲ့သက်ဆိုင်ရာ နေရာလေးကိုရှာတွေ့ခဲ့ သလို💙💙 ကိုယ့်ရဲ့ဘဝမှ ပထမဆူံး ရှင်သန်ခြင်းကိုခံစားလိုက်ရသလိုမျိုးပဲ🥺။</p>
+              <p>💙ကိုယ်တို့ရဲ့ ပထမဆုံးနှစ်မှာ ငယ်လေးနဲ့ ကိုယ်နဲ့ တစ်ယောက်အကြောင်းတစ်ယောက် စကားတွေအများကြီးပြောခဲ့ကြတယ်နော်။😚😚</p>
+              <p>💙ငယ်လေးကို အမြဲတမ်း ပျော်ရွှင်စေချင်ခဲ့တယ်။☺☺</p>
+            </div>
+          </div>
+          <div class="scroll-roller scroll-bottom"></div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="1">← Back</button>
+          <button type="button" class="btn-cartoon btn-next" data-next="3">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: 3D Cartoon Gift Box & Lovebirds -->
+    <section id="page-3" class="screen" data-progress="30">
+      <div class="cartoon-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 3 • Special Delivery</div>
+        <h2 class="section-heading">Tap the 3D Gift Box 🎁</h2>
+
+        <div class="gift-stack">
+          <!-- Lovebirds + Revealed Letter (Non-overlapping stack above box) -->
+          <div id="lovebirdReveal" class="lovebird-reveal">
+            <div class="lovebirds-row" aria-hidden="true">
+              <span>🕊️💕🕊️</span>
+            </div>
+            <!-- EDIT HERE: Replace xxx lines for Page 3 gift note -->
+            <div class="letter-box">
+              <p>Second anniversaryမှာလား😉</p>
+              <p>💙ပထမနှစ်ကပျော်ဖို့ကောင်းသလောက် ဒုတိယနှစ်မှာငယ်လေး ကို အမျာကြီးပင်ပန်းအောင်လုပ်ခဲ့မိခဲ့တယ်🥺🥺</p>
+              <p>💙ငယ်လေးရဲ့ သည်းခံခွင့်လွှတ်မှုတွေပေါ်မှာ အခွင့်အရေးယူခဲ့မိတာ😞😞 ငယ်လေးဘက်က ဝင်ကြည့်ရင် ကို့ကို မုန်းချင်လောက်မှာပါ😓😓။</p>
+              <p>💙ဒါပေမဲ့ ငယ်လေး ကိုယ့်အပေါ်မှာ တစ်ခါမှမညိုညင်ခဲ့ဘူး🥺🥺။ ကိုယ့်ကြောင့်ငယ်လေးခနခန ငိုနေခဲ့ရတာတောင်လေ။</p>
+              <p>💙အဲ့အချိန်တွေကိုပြန်တွေးမိတိုင်း 📆📆 ငယ်လေးကို အမြဲတောင်းပန်ချင်ခဲ့တာ🥺🥺</p>
+            </div>
+          </div>
+
+          <!-- 3D Cartoon Isometric Gift Box -->
+          <div id="giftBox3d" class="gift-box-3d" role="button" tabindex="0" aria-label="Open 3D gift box">
+            <div id="giftLid3d" class="gift-lid-3d">
+              <div class="bow-left"></div>
+              <div class="bow-right"></div>
+              <div class="bow-knot"></div>
+              <div class="lid-top"></div>
+              <div class="lid-front"></div>
+            </div>
+            <div class="gift-base-3d">
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+            </div>
+            <div class="gift-shadow"></div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="2">← Back</button>
+          <button type="button" class="btn-cartoon btn-next" data-next="4">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Butterfly Line-by-Line Reveal -->
+    <section id="page-4" class="screen" data-progress="40">
+      <div class="cartoon-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 4 • Whispering Butterflies</div>
+        <h2 class="section-heading">Words Carried by Butterflies 🦋</h2>
+
+        <div class="butterfly-frame">
+          <span class="bfly bfly-1" aria-hidden="true">🦋</span>
+          <span class="bfly bfly-2" aria-hidden="true">🦋</span>
+          <span class="bfly bfly-3" aria-hidden="true">🦋</span>
+
+          <!-- EDIT HERE: Replace xxx lines for sequential butterfly reveal -->
+          <div id="butterflyLines" class="letter-box butterfly-lines">
+            <p class="bfly-line">ခု တတိယနှစ်အကြောင်းပြောပြမယ်နော်🥰</p>
+            <p class="bfly-line">💙ကိုယ်တို့နှစ်​ယောက်ရဲ့ပထမဆုံးတွေအများကြီးရှိခဲ့တဲ့ အမှတ်တရကောင်းလေးမဟုတ်လား</p>
+            <p class="bfly-line">💙ကိုယ်တို့ရဲ့first date, ပထမဆုံးလက်ကိုင်ဖူးတဲ့အချိန်လေးတွေ..💙</p>
+            <p class="bfly-line">💙ငယ့်ကို အပြင်မှာပထမဆုံးတွေ့မိပြီးကတည်းက ပိုပြီးမြတ်နိုးမိခဲ့တာငယ်</p>
+            <p class="bfly-line">💙ငယ် ကို့ကို အများကြီးအလိုလိုက်ပေးခဲ့တာနော်</p>
+            <p class="bfly-line">💙ငယ်ဒီအမှတ်တရတွေကို မေ့နိုင်လို့လားငယ်</p>
+            <p class="bfly-line">💙ကိုယ်တို့သိသမျှနည်းတွေတိုင်း ကိုတို့အတူတူချစ်ခဲ့ကြတာလေ</p>
+            <p class="bfly-line">💙ကို့အိမ်နဲ့ငယ့်ကို မိတ်ဆက်ပေးခဲ့ပြီး ကို့မိဘတွေက် ငယ့်ကို ကို့ထက်တောင် သမီးလေးအရင်းလို ချစ်ပေးခဲ့ကြတာ</p>
+            <p class="bfly-line">💙တတိယနှစ်အကြောင်းပြောပြရရင် စာတွေစီလို့ပြီးမှာမဟုတ်ဘူးငယ် ကြည်နူးစရာလေးတွေအများကြီးပဲနော်</p>
+            <p class="bfly-line">💙ငယ့်နဲ့ စကားပြောခွင့်ရမှ ငယ့်ကို ပြောပြချင်ပါတယ်ငယ်</p>
+          </div>
+        </div>
+
+        <button type="button" id="replayButterflyBtn" class="btn-cartoon btn-soft">✨ Replay Lines</button>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="3">← Back</button>
+          <button type="button" class="btn-cartoon btn-next" data-next="5">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Birdcage, Flying Bird & Pull-Down Curtain -->
+    <section id="page-5" class="screen" data-progress="50">
+      <div class="cartoon-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 5 • Curtain Reveal</div>
+        <h2 class="section-heading">Tap the Birdcage Door 🐤</h2>
+
+        <div class="stage-split">
+          <!-- Top Curtain & Pull Cord Area -->
+          <div class="curtain-zone">
+            <div class="curtain-rod"></div>
+            <div id="pullCord" class="pull-cord">
+              <div class="cord-line"></div>
+              <div class="cord-tassel">🎀</div>
+            </div>
+            <div id="curtainPanel" class="curtain-panel">
+              <!-- EDIT HERE: Replace xxx lines behind the curtain -->
+              <div class="letter-box">
+                <p>ကံကြမ္မာက ရက်စက်တယ်နော်</p>
+                <p>💙ငယ်လေးအနားနေနိုင်တော့မယ်ထင်မှ ကို့ကို ငယ်လေးနဲ့အဝေးဆုံးဆီ ပြန်တွန်းထုတ်တယ်🥺</p>
+                <p>💙လေးနှစ်မြောက်မှာ ကို ရခိုင်ကို စစ်ဆင်ရေးထွက်ရတယ်နော်</p>
+                <p>💙phလိုင်းပြတ်တာတွေ ကြားထဲက ငယ်နဲ့ကိုကိုနဲ့ရရင်ရသလို စကားတွေအများကြီးပြောခဲ့ကြတာ</p>
+                <p>💙ကို့ကိုလည်း အန္တရာယ်ကင်းအောင်နောက်က ငယ်ကအမြဲဆုတောင်းပေးနေခဲ့တယ်နော်😘😘</p>
+                <p>💙ကိုနဲ့ အဆက်သွယ်တွေပြတ် စာတောင်ပို့မရတဲ့အခိုက်တန့်တွေမှာ.ငယ်လေးတစ်ယောက်ထဲ ဘာတွေကိုရင်ဆိုင်ပြီး ဘယ်လောက်တောင်စိတ်တွေပင်ပန်းနေမှန်းလေ ကိုတွေးမိတယ်.ငယ်လေးကိုအပေါ်အရမ်းသနားတာပဲငယ်🥺🥺</p>
+                <p>💙ငယ့်ဘက်က ကို့အပေါ်နဲနဲလေးတောင် မေတ္တာမပျက်ခဲ့ဘူးနော် ဘယ်အချိန်ပဲကြည့်ကြည့် ကို့အပေါ်အမြဲနွေးထွေးပေးတုန်း😊</p>
+                <p>💙ကိုလေ ငယ်နဲ့ အဝေးကြီးကိုရောက်နေရပြီဆိုတဲ့အသိက နေ့တိုငိးကို့ကို သိမ်ငယ်စေတာပဲငယ်🥺</p>
+                <p>💙ကိုငယ့်အပေါ်တကယ် နှစ်နှစ်ကာကာ ချစ်မြတ်နိုးတတ်လာခဲ့တယ်🥰🥰</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Birdcage & Bird Area -->
+          <div class="cage-zone">
+            <div id="birdcage" class="birdcage" role="button" tabindex="0" aria-label="Tap birdcage to release bird">
+              <div class="cage-dome"></div>
+              <div class="cage-bars"></div>
+              <div id="cageDoor" class="cage-door"></div>
+              <div id="cageBird" class="cage-bird">🐤</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="4">← Back</button>
+          <button type="button" class="btn-cartoon btn-next" data-next="6">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: Dim Room & Dual Corner Spotlights -->
+    <section id="page-6" class="screen" data-progress="60">
+      <div id="spotlightRoom" class="cartoon-card spotlight-room">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 6 • In The Spotlight</div>
+        <h2 class="section-heading">You Light Up My World 💡</h2>
+
+        <div class="lamps-row" aria-hidden="true">
+          <span class="lamp-icon">🔦</span>
+          <span class="lamp-icon">🔦</span>
+        </div>
+
+        <div class="beam-left" aria-hidden="true"></div>
+        <div class="beam-right" aria-hidden="true"></div>
+
+        <!-- EDIT HERE: Replace xxx lines inside the spotlight card -->
+        <div class="letter-box spotlight-letter">
+          <p>ဒီ နှစ်မှာလား ကိုတို့ရဲ့ ငါးနှစ်မြောက်နှစ်လေး🥺</p>
+          <p>💙ဒီ နှစ်ထဲမှာ ငယ့်ကို ကျေးဇူးတင်ချင်တာတွေအများကြီးပဲ 🥺</p>
+          <p>💙ကို နဲ့ငယ် အဆက်အသွယ်တွေပြတ် စကားပြောချိန်တွေနည်းခဲ့ကြတယ်</p>
+          <p>💙ဒီဘက်မှာ တိုက်ပွဲတွေဖြစ်ပြီး ကိုလေ သေဘေးကနေကော အရှင်ဖမ်းခံရမဲ့ဘေးကပါ ခနခနလွတ်ခဲ့ရတယ်🥺</p>
+          <p>💙ငယ်လေးအနောက်ကနေ အမြဲမပြတ်ကံမြှင့်ပေး.အန္တရာယ်ကင်းအောင်ဆုတောင်းပေးနေလို့သာ ရခိုင်ဆိုတဲ့ နေရာကနေ မှဲ့တစ်ပေါက်မစွန်းပဲ ငယ့်ဆီကို ပြန်လာနိုင်ခဲ့ရတာ🤭</p>
+          <p>💙ကို လေ အဲ့အချိန်တွေတုန်းက ငယ့်ကို အကုန်ပြောပြချင်တာသိလား </p>
+          <p>💙မာမားကို ကိုအန္တရာယ်ကင်းကြောင်း ငယ့်ကို အမြဲလှမ်းပြောခိုင်းတာ လေ ငယ့်ကို ဦးစားမပေးလို့အရေးမပေးလို့မဟုတ်ဘူးငယ်လေးရယ်</p>
+          <p>💙ငယ့်အသံလေးကြားလိုက်ရရင် ကိုလေ ငယ်လေးရှေ့မှာ မျက်ရည်ကျမိမှာစိုးလို့ ငယ်လေး ကို့ကို ပိုပြီး စိတ်ပူရင်း ငယ်အလုပ်တွေပျက်မှာစိုးလို့ ကိုလေ ငယ့်ကို ပြောချင်ပေမဲ့ လေ ကိုအများကြီးမျိုသိပ်ခဲ့ရတာ ကိုလေ ငယ့်ဆီကို နေ့တိုင်းပြန်လာချင်နေခဲ့တာ🥺</p>
+          <p>💙ဒါကြောင့်လေ ကိုပြန်ခွင့်လည်းရကော ငယ့်ကို surprise တိုက်ချင်လွန်းလို့ ငယ်မသိအောင်ပြန်လာပြီး အိမ်ရောက်တာနဲ့အိမ်နဲ့တောင်စကားမပြောပဲ ငယ့်ဆီ တန်းပြေးလာခဲ့တာ🥰</p>
+          <p>💙အဲ့နေ့က ငယ်မမြင်လိုက်လို့ပါ ငယ့်စာသင်တာပြန်လာရင်းမြင်တော့ ကိုငိုချမိတော့မလို့သိလား ငယ်လေးပါငိုမှာစိုးလို့ ထိန်းထားခဲ့တာ🥺</p>
+          <p>💙ငယ်နဲ့ ခနခနတွေ့ခွင့်ရခဲ့ပြီး ငယ့်ကို အပြင်မှာ ပိုပြီးဂရုစိုက်ခွင့်ရခဲ့တယ်</p>
+          <p>💙တစ်ကမ္ဘာလုံးကို အပိုင်ရခဲ့တဲ့နေ့တွေလေ😊🥰🥰</p>
+          
+        </div>
+
+        <button type="button" id="spotlightSwitchBtn" class="btn-cartoon btn-yes">💡 Turn On Spotlights</button>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="5">← Back</button>
+          <button type="button" class="btn-cartoon btn-next" data-next="7">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: Forever & Always Keepsake -->
+    <section id="page-7" class="screen" data-progress="70">
+      <div class="cartoon-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 7 • Forever & Always</div>
+        <h2 class="section-heading">Every Single Day With You 🗓️</h2>
+
+        <div class="keepsake-total">
+          <span id="totalDaysCount" class="big-days">0</span>
+          <span class="big-days-label">Total Days Together Since 30.12.2020</span>
+        </div>
+
+        <div class="timer-grid timer-grid-compact">
+          <div class="time-pill"><span id="ksYears">0</span><small>Years</small></div>
+          <div class="time-pill"><span id="ksMonths">0</span><small>Months</small></div>
+          <div class="time-pill"><span id="ksWeeks">0</span><small>Weeks</small></div>
+          <div class="time-pill"><span id="ksDays">0</span><small>Days</small></div>
+        </div>
+
+        <!-- EDIT HERE: Replace xxx lines for Page 7 keepsake note -->
+        <div class="letter-box">
+          <p>ဒါစာရဲ့နောက်ဆုံးနော့်😘</p>
+          <p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ကိုတို့ရဲ့ခုလက်ရှိနှစ်ပေါ့ 
+
+💙ငယ်နဲ့နီးခွင့်ရပြီထင်ပြီးခါမှကိုနောက်တစ်ကြိမ်ရှေ့တန်းကို ပြန်ထွက်ရမယ်တဲ့။အဲ့မှာလေ ကို လေ ​ရှေ့ရေးကိုအများကြီးတွေးမိပြီး ကိုတတ်နိုင်သလောက် အလုပ်အတွက်ပေးဆပ်ပြီးပြီ။ ဒီတိုငိးဆက်နေရင် ကို နဲ့ငယ်ပိုဝေးဖို့ပဲရှိမယ်ဆိုပြီး ကိုနဲ့ငယ်ရဲ့လမ်းကြောင်းကို ဖောက်ဖို့ ကိုအများကြီးကြိုးစားခဲ့ရတယ်ငယ်။ ကိုသိတာ ကိုငယ်နဲ့ နီးစပ်ဖို့ကြိုးစားရမယိဆိုတာပဲ။🥺 အဲ့ဒါကြောင့်လေ တတ်နိုင်သမျှ ကိုလေ ကိုယ့်အပေါ်သူများတွေဘယ်လို.အထင်အမြင်သေးမလဲဂရုမစိုက်တော့ဘဲ နောက်တန်းပြန်ကောက်အောင်လုပ်ရင်း ကို ငယ့်အတွက် အများကြီးကြိုးစားနေတာ။ ငယ့်ရှေ့မှာ အဲ့တုန်းက ကိုကို တအားကြီးစိတ်ညစ် စိတ်ရှုပ်နေပေမဲ့ ငယ်လေးအပေါ်ကိုကို မရင့်သီးခဲ့ပါဘူးနော် ကိုကိုလေ ငယ်လေးကိုအားနာလွန်းလို့ သနားလွန်းလို့ ငယ်လေး ကိုကို့အပေါ်အများကြီးမျှော်လင့်ထားမှန်းသိလို့ ကိုကိုအရမ်းဝမ်းနည်းနေမိခဲ့တာ🥺ဒီတစ်ခါ ငါပြန်မလာနိုင်ခဲ့ရင်ဆိုတဲ့အတွေးကြီးဝင်လာပြီး ငယ်လေးကို အရမ်း သနားခဲ့မိတာ။ ဒါပေမဲ့ ငယ်လေးရဲ့အားပေးမှုတွေကြောင့်ဒီသင်တန်းပါပြီး ကိုကို ပြန်လာခွင့်ရခဲ့တယ်။ ပြန်မလာခင်လေ တပည့်တွေကိုစိတ်မချလို့လေ ကိုကိုသိသမျှ အကုန်သင်ပေး သူတို့ကို့ဘာသာ ရပ်တည်နိုင်အောင်အကုန် သင်ပေးခဲ့တယ်။ ပြီးတော့ ကိုပြန်လာခဲ့တယ်။😊 သင်တန်းတက်ဖို့စောင့်နေတုန်း ငယ်ငယ် ကိုကို့ရဲ့ တစွတ်ထိုး အကျင့်ကို စိတ်ပျက်ပြီး ကိုကို့ကို ငယ်ငယ်စိတ်ကောက်ခဲ့တာနော် အဲ့တုန်းက ငယ့်တပ်ထိကိုကိုငယ့်ကို လာချော့ခဲ့တာနော် ငယ်ငယ်လေးကို လေ ကိုကိုအဲ့တုန်းက ဒူးထောက်ပြီးတောင်းပန်ရ ငယ်ငါ့်ကိုချော့ဖို့အထိ ငယ်ငယ်ကိုကို့ကို ပါးရိုက်ရင်ခံဖို့အထိပါစိတ်ဆုံးဖြတ်ပြီး လာတောင်းပန်ခဲ့တာ။ ဒါပေမဲ့ ငယ်ငယ်ကိုကို့ကို အသာတကြည်ခွင့်လွှတ်ပေးခဲ့တယ်နော် ကိုကိုအများကြီးပြန်ပြီးအားပေးခဲ့တယ်🥺 ငယ့်ကို ပထမဆုံးရေလောင်းခွင့်ရတဲ့သင်္ကြန်လေ အရမ်းပျော်တာသိလား။ ​ပြီးတော့ ကိုကို ဆေးလိပ်ဖြတ်ခဲ့တယ် ငယ်ငယ် ကျေးမာရေးနဲ့ဆို ကိုကိုဆေးလိပ်သောက်တာနဲ့ လူံးဝအဆင်မပြေမှန်းသိလို့။ ပြီးတော့လေ ငယ်ငယ့်ကို ကိုကို ကိုယ်တိုင်ဟင်းချက်ကျွေးခွင့်လည်းရခဲ့တယ်နော် 😘🥰🥰အရမ်းပျော်ခဲ့တာ ငယ့်ကို အမြဲတမ်း ချက်ကျွေးနေချင်တာလေ တစ်ခါမှတောင် မီးဖိုချောင်မဝင်ဖူးတဲ့သူက😅ပြီးတော့ ကိုကိုဒီကို သင်တန်းလာတတ်ခဲ့တယ် ။ ငယ်လည်းအလုပ်ပြောင်းခဲ့တယ်။
+ငယ်အခုအလုပ်မှာ ငယ်လေး ကို အကုန်လုံးက ဝိုင်းတိုက်ခိုက်နေကြတယ်။ ငယ်လေး အလုပ်တွေအရမ်းများတယ်။ တာဝန်ယူရတာတွေများမှန်းသိလို့လေ ငယ်လေး မျက်နှာလေး.အရိပ်အခြေ အမြဲ ကြည့်ပြိး ငယ်ငယ့် ကျန်းမာရေးအတွက်လည်းအမြဲစိတ်ပူခဲ့တာ ငယ်ငယ်က အပြင်မှာမာသလောက် အထဲမှာ ဘယ်လောက်ခံစားလွယ်မှန်းကိုကိုသိတာကို။🥺ဒါပေမဲ့ ငယ်ငယ်က ကိုကို့ကို အားနာပြီး ငယ့်ငယ့်စိတ်ရှုပ်စရာရှိရင် မပြောပြဘဲ တစ်ယောက်ထဲနေချင်တယ်။ ငယ်ငယ့်ကြောင့် ကိုကိုပါစိတ်ရှုပ်မှာကိုစိုးရိမ်ရင်း ကိုကို့ကို မပြောဘူး။ ကိုကိုကျတော့လေ ငယ်ငယ်စိတ်ရှုပ်စရာရှိတိုင်းသိချင်တယ်ဆိုတာလေ ငယ်ငယ်လေး ကိုအမြဲအားပေချင်လို့ ငယ်ငယ်လေး ရဲ့စိတ်ရှုပ်စရာတွေကိုမျှဝေချင်လို့ ငယ်ငယ်လေးဘေးမှာငယ်ငယ်လိုအပ်ချိန်တိုင်းရှိပေးချင်လို့လေနော်🥺 တွေးကြည့်ပါအုံး ငယ်ငယ်ကိုကို့ကို ပြောပြလို့ ကိုကိုငယ်ငယ့်အပေါ် မျက်နှာတစ်ချက်ပျက်တာ လေသံတစ်ချက်မာသွားတာ ရှိဖူးလို့လားနော်။🥺ပြီးတော့လေ ကိုကိုအခုဆောက်တည်ရာမရပြိုလဲနေမိလို့တောင်းပန်ပါတယ်နော်။ ငယ်ငယ့်ကို.ဖိအားပေးဖို့ သိတ်ရှုပ်အောင်လုပ်ဖို့မရည်ရွယ်ဘူးနော်ငယ်။ ငယ်ငယ်က ကိုကိုစိတ်ရှုပ်မှာစိုးလို့မပြောပြတာကို ကိုကိုက ငယ်ငယ်ကို့ကို လျစ်လျူရှူတယ်လို့ထင်ပြီး မထိန်းနိုင်ဖြစ်သွားတာ (ကိုယ်အရမ်းချစ်တဲ့သူဆီက အဲ့လိုကြီးခံစားရတာလေနော်🥺)ခုစာလေးကို အဆုံးသတ်မယ်နော်..တကယ်တော့ ဒီwebလေးကို ငယ်လေးအတွက် ခြောက်နှစ်ပြည့်မှာပေးဖို့ရည်ရွယ်ပြီး နှစ်စကတည်းက လုပ်ခဲ့ရတာ ပိုက်ဆံအားဖြင့်တန်ဖိုးမရှိပေမဲ့လေ ကို့ရဲ့နှလုံးသားနဲ့ရင်းပြီး ငယ့်တစ်ယောက်ထဲအတွက်ညအမှတ်တရလည်းဖြစ် uniqueလည်းဖြစ် အောင် အများကြီးကြိုးစားထားတာမို့ အသိအမှတ်ပြုပေးပါနော်။ခုချိန်ဆို ငယ်လေးလည်းစားမေးပွဲ ပြီးပြီထင်တယ်နော် ငယ်လေး စိတ်ရှုပ်စရာတွေ အလုပ်တွေအများကြီးရှိနေတယ်လို့ ကိုကိုနားလည်ပေမဲ့လည်း ကိုကို့လေ အပြစ်ပေးတာလေးရပ်ပေးပါတော့နော်ငယ်။ ပြီးတော့လေး ငယ်လေး တစ်ယောက်ထဲမငိုရဘူးနော် ဒါက ငယ်လေးကိုပျော်အောင်လုပ်ပေးချင်တာ ငယ်လေးကိုကို့စာတွေဖတ်ပြီးငိုရင် ကိုကို စိတ်မကောင်းဖြစ်မိမှာနော် ငယ်။ ပြီးတော့လေ ကိုကို့ကို စိတ်ကောက်ပြေပြီး စကားလေးပြန်ပြောမယ်မှလား ။ ကိုကိုလေ ငယ်လေးကို ဘယ်တုန်းကမှအပြစ်မမြင်ခဲ့ဘူးတာမို့နော်။ ချစ်တယ်နေယ်ငယ်လေး။ ဒီစကားကလေ ကိုကို့ဆီက ခနခနကြားရလို့ တန်ဖိုးနည်းတယ်လို့တော့မထင်ပါနဲ့ ကိုကို့ဘဝ.ငယ့်တစ်ယောက်ထဲကိုသာပြောဖူးတဲ့စကားမို့လေ။ ပြီးတော့ နောက်မှာကျန်သေးတယ်နော် မပြီးသေးဘူး😘။
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</p>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="6">← Back</button>
+          <button type="button" class="btn-cartoon btn-next" data-next="8">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8: 10-Card Hanging Polaroid 3D Flip Memory Wall -->
+    <section id="page-8" class="screen" data-progress="80">
+      <div class="cartoon-card polaroid-wall-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 8 • Memory Wall</div>
+        <h2 class="section-heading">Our 10 Polaroid Moments 📸</h2>
+        <p class="sub-hint">Tap any Polaroid card to flip it in 3D</p>
+
+        <!-- EDIT HERE: Replace photo placeholders & #1..#10 xxx captions/notes -->
+        <div id="polaroidGrid" class="polaroid-grid"></div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="7">← Back</button>
+          <button type="button" class="btn-cartoon btn-next" data-next="9">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: Starry Night Wishing Jar -->
+    <section id="page-9" class="screen" data-progress="90">
+      <div class="cartoon-card starry-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 9 • Wishing Jar</div>
+        <h2 class="section-heading">Tap Each Star in Our Jar 🌟</h2>
+
+        <div id="wishSkyBoard" class="wish-sky-board">
+          <!-- EDIT HERE: Replace xxx wish texts in app.js or directly here once revealed -->
+          <p id="wishDisplayText" class="wish-display-text">Tap a glowing star inside the jar to release a wish ✨</p>
+        </div>
+
+        <div class="jar-wrapper">
+          <div class="jar-lid"></div>
+          <div id="wishingJar" class="wishing-jar">
+            <button type="button" class="jar-star" data-wish="0">⭐</button>
+            <button type="button" class="jar-star" data-wish="1">🌟</button>
+            <button type="button" class="jar-star" data-wish="2">✨</button>
+            <button type="button" class="jar-star" data-wish="3">⭐</button>
+            <button type="button" class="jar-star" data-wish="4">🌟</button>
+            <button type="button" class="jar-star" data-wish="5">✨</button>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="8">← Back</button>
+          <button type="button" class="btn-cartoon btn-next" data-next="10">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 10: Bow, Arrow, 3D Heart, Banner & Growing Tree Proposal -->
+    <section id="page-10" class="screen" data-progress="100">
+      <div class="cartoon-card finale-card">
+        <div class="washi-tape"></div>
+        <div class="badge-pill">Page 10 • Finale</div>
+        <h2 class="section-heading">a little something, for you 💘</h2>
+
+        <!-- Scene 1: Bow, Arrow & 3D Glossy Heart -->
+        <div class="cupid-arena">
+          <div id="heart3d" class="heart-3d breathing">💗</div>
+          <div id="flyingArrow" class="flying-arrow">🏹</div>
+          <button type="button" id="shootBowBtn" class="btn-cartoon btn-soft">🎯 Pull & Shoot Arrow</button>
+        </div>
+
+        <!-- Scene 2: Berry Pink Anniversary Banner -->
+        <div id="annivBanner" class="berry-banner">
+          <span class="banner-small">make a wish...</span>
+          <h3 class="banner-main">Happy 6th Year Anniversary</h3>
+          <span class="banner-small">to someone worth celebrating</span>
+        </div>
+
+        <!-- Scene 3: Growing Heart-Canopy Tree & Teddy Proposal -->
+        <div class="proposal-stage">
+          <div id="heartTree" class="heart-tree">
+            <div class="tree-canopy">💖🌸💗💕💖</div>
+            <div class="tree-trunk"></div>
+          </div>
+
+          <div class="proposal-card">
+            <div class="proposal-bear">🧸💍</div>
+            <h3 class="proposal-title">ကိုယ့်ကိုလက်ခံပေးမှာလား🥺</h3>
+            <p id="proposalCelebration" class="proposal-celebration hidden">🎉 YAY!! Forever & Always with Chaw! 💖💍✨</p>
+            <div class="proposal-btns">
+              <button type="button" id="marryYesBtn" class="btn-cartoon btn-yes">Yes! 💍</button>
+              <button type="button" id="marryNoBtn" class="btn-cartoon btn-no">No 😜</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-cartoon btn-back" data-prev="9">← Back</button>
+          <button type="button" id="restartBtn" class="btn-cartoon btn-soft">↺ Replay From Start</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
