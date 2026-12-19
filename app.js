@@ -383,16 +383,15 @@ document.addEventListener("DOMContentLoaded", () => {
   // 12. Page 8: 10-Card Hanging Polaroid 3D Flip Memory Wall
   // =========================================================
   const polaroidData = [
-  { img: "./images/p1.jpg", caption: "#1  xxx", note: "Memory #1: xxx" },
-  { img: "./images/p2.jpg", caption: "#2  xxx", note: "Memory #2: xxx" },
-  { img: "./images/p3.jpg", caption: "#3  xxx", note: "Memory #3: xxx" },
-  { img: "./images/p4.jpg", caption: "#4  xxx", note: "Memory #4: xxx" },
-  { img: "./images/p5.jpg", caption: "#5  xxx", note: "Memory #5: xxx" },
-  { img: "./images/p6.jpg", caption: "#6  xxx", note: "Memory #6: xxx" },
-  { img: "./images/p7.jpg", caption: "#7  xxx", note: "Memory #7: xxx" },
-  { img: "./images/p8.jpg", caption: "#8  xxx", note: "Memory #8: xxx" },
-  { img: "./images/p9.jpg", caption: "#9  xxx", note: "Memory #9: xxx" },
-  { img: "./images/p10.jpg", caption: "#10  xxx", note: "Memory #10: xxx" }
+  { img: "./images/1.jpg", caption: "#1  First", note: "Memory #1: At our first date, do you still remember it?" },
+  { img: "./images/2.jpg", caption: "#2  Forever", note: "Memory #2: I,ve been thinking this is forever!" },
+  { img: "./images/3.jpg", caption: "#3  Last", note: "Memory #3: If i knew that was our last dating out, I would never let you go." },
+  { img: "./images/4.jpg", caption: "#4  Same", note: "Memory #4: You were holding my hand like you would never let me go." },
+  { img: "./images/5.jpg", caption: "#5  Romantic", note: "Memory #5: Our sweet memory" },
+  { img: "./images/6.jpg", caption: "#6  My favorite day", note: "Memory #6: I wouldn't it be the last birthday I celebrete for you." },
+  { img: "./images/7.jpg", caption: "#7  How sweet it?", note: "Memory #7: I won't never forget it." },
+  { img: "./images/8.jpg", caption: "#8  My truma", note: "Memory #8: Your tears are all up to me- my responsibilities and I feel pain too when I see you are crying." },
+  { img: "./images/9.jpg", caption: "#9  I love it!!!", note: "Memory #9: I always want to see your adorable face." },
 ];
 
   const polaroidGrid = document.getElementById("polaroidGrid");
